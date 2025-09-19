@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaUsuarios"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <ScrollViewer Margin="20">
+        <StackPanel CornerRadius="20" BorderBrush="#331D2C" BorderThickness="1 0 1 1" Margin="20" Background="White">
+            <!--Menú de botones Buscar, Guardar y Búsqueda avanzada-->
+            <Grid Background="#A78295" Margin=" 0, 0, 0, 10" CornerRadius="20 20 0 0">
+                <CommandBar HorizontalAlignment="Left" >
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton Icon="Find" Label="Buscar "  />
+                        <AppBarSeparator />
+                        <AppBarButton Icon="Add" Label="Añadir"/>
+                        <AppBarSeparator />
+                        <AppBarButton Icon="Refresh" Label="Actualizar"/>
+                        <AppBarSeparator/>
+                        <AppBarButton Icon="Delete" Label="Eliminar"/>
+                        <AppBarSeparator/>
+                    </CommandBar.PrimaryCommands>
+                </CommandBar>
+            </Grid>
+
+
+            <!--Área de campos necesarios de búsqueda-->
+            <Grid Margin="20" >
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:ConnectionId='4' x:Name="txtBuscarC" PlaceholderText="¿Cuál es el usuario que desea buscar?" Margin="0 0 0 10"  BorderBrush="#331D2C"/>
+                    </Grid>
+                    <!--Línea de división-->
+                    <TextBlock Text="Datos Generales" Margin="0 30 10 0" HorizontalAlignment="Center"/>
+                    <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Grid>
+
+            <!--Área de datos generales de un nuevo Usuario-->
+            <Grid >
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Imagen -->
+                                <!--<Image Width="150" Source="/Assets/cliente.png" HorizontalAlignment="Center" Margin="15" VerticalAlignment="Center"/>-->
+
+                                <!-- Contenedor de campos 1ra columna-->
+                                <StackPanel Grid.Column="1" Margin="5"  >
+                                    <TextBox PlaceholderText="Nombre" Margin="0 0 0 10" BorderBrush="#331D2C" />
+                                    <TextBox PlaceholderText="Apellido" Margin="0 0 0 10" BorderBrush="#331D2C" />
+                                    <TextBox PlaceholderText="Teléfono" Margin="0 0 0 10" BorderBrush="#331D2C" />
+                                </StackPanel>
+
+                                <!-- Contenedor de campos 2da columna-->
+                                <StackPanel Grid.Column="2" Margin="5" >
+                                    <TextBox PlaceholderText="Correo" Margin="0 0 0 10" />
+                                    <TextBox PlaceholderText="Numero de empleado" Margin="0 0 0 10" />
+
+                                    <!-- Combo box (Sexo) -->
+                                    <ComboBox PlaceholderText="Sexo" SelectedIndex="-1" Margin="0 0 0 10">
+                                        <ComboBoxItem Content="Masculino" />
+                                        <ComboBoxItem Content="Femenino" />
+                                        <ComboBoxItem Content="No binario" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <!--Área de datos fiscales de un nuevo cliente-->
+            <Grid>
+                <StackPanel>
+                    <!--Línea de división-->
+                    <TextBlock Text="Datos Fiscales" Margin="20 30 10 0" HorizontalAlignment="Center"/>
+                    <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch" Margin="20 0 20 0"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="1" Margin="5"  >
+                                    <TextBox x:ConnectionId='3' x:Name="txtRFCC" PlaceholderText="RFC:  " Margin="0 0 0 10" BorderBrush="#331D2C"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="5" >
+                                    <TextBox x:ConnectionId='2' x:Name="txtRazonSCli" PlaceholderText="Razón social:  " Margin="0 0 0 10" BorderBrush="#331D2C"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

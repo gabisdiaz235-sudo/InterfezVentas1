@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaMenuServidor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:viewmodels="using:InterfezVentas1.VistaModelo"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+
+    <UserControl.Resources>
+        <viewmodels:MenuServidorViewModel x:Key="Servidor"/>
+    </UserControl.Resources>
+
+
+    <Grid CornerRadius="20" BorderBrush="#331D2C" BorderThickness="1 1 1 1" Margin="20" DataContext="{Binding Source={StaticResource Servidor}}"  Background="#E4D8DC">
+        <ScrollViewer>
+            <Grid>
+                <Grid HorizontalAlignment="Center" Margin="30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Agrega más columnas según sea necesario -->
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  VerticalAlignment="Top" Grid.Column="0" Margin="20">
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding CajaAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Caja.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Caja" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15"  Margin="-10,20,0,0"/>
+                    </StackPanel>
+
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="1" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding AdminAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Administrador.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Administrador" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="2" VerticalAlignment="Top" Margin="20">
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding CajerosAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Cajeros.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Cajeros" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="3" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding GerentesAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Gerente.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Gerente" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="4" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding ProductosAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Productos.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Productos" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="5" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding TicketAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Ticket.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Ticket" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <!-- Agrega más botones y ajusta las columnas según sea necesario -->
+
+                </Grid>
+
+                <Grid HorizontalAlignment="Center" Margin="10,270,10,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Agrega más columnas según sea necesario -->
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  VerticalAlignment="Top" Grid.Column="0" Margin="20">
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding DescuentoAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Descuentos.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Descuentos" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="1" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding InformeAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Informes.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Informes" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="2" VerticalAlignment="Top" Margin="20">
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding AdminContraAcepCommand}" Margin="5">
+                            <Image Source="/Assets/AdminContra.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Administrar Contraseña" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/> 
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="3" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding ProveedoresAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Proveedores.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Proveedores" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="4" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding ClientesAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Clientes.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Clientes" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center"  Grid.Column="5" VerticalAlignment="Top" Margin="20" >
+                        <Button Width="150" Height="150" CornerRadius="20" BorderBrush="#331D2C" Command="{Binding InicioAcepCommand}" Margin="5">
+                            <Image Source="/Assets/Salida_menu.png" Width="130" Height="130" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                        <TextBlock Text="Cerrar Sesión" HorizontalAlignment="Center" VerticalAlignment="Top" FontFamily="Monserrat" FontWeight="Bold" FontSize="15" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                </Grid>
+
+               
+            </Grid>
+        </ScrollViewer>
+
+    </Grid>
+</Page>

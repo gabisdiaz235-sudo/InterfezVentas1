@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "InterfezVentas1 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "InterfezVentas1 (Unpackaged)": {
+      "commandName": "Project",
+
+      "ConnectionString": {
+        "GestionInventarioConnection": "Server=Madai\\SQLEXPRESS;Database=GestionInventario; Trusted_Connection=True;MultipleActiveResultSet=true;Trust Server Certificate=true"
+
+      }
+    } 
+  }
+}

@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaGestionCajero"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    mc:Ignorable="d"
+    xmlns:viewmodels="using:InterfezVentas1.VistaModelo"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <UserControl.Resources>
+        <viewmodels:GestionarCajerosViewModel x:Key="GestionCajero"/>
+    </UserControl.Resources>
+
+
+    <Grid  DataContext="{Binding Source={StaticResource GestionCajero}}">
+        <ScrollViewer Margin="20" >
+            <StackPanel CornerRadius="20" BorderBrush="#331D2C" BorderThickness="1" Margin="20" Background="White">
+                <Grid Background="#A78295" Margin=" 0, 0, 0, 10" CornerRadius="20 20 0 0" Height="68">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,0">
+
+                        <Button Command="{Binding EditCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                <Viewbox Width="20" Height="20">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" />
+                                </Viewbox>
+                                <TextBlock Text="Actualizar" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding DeletCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                <Viewbox Width="20" Height="20">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" />
+                                </Viewbox>
+                                <TextBlock Text="Eliminar" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding LimpiarCommandProduc}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                <Viewbox Width="20" Height="20">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE740;" />
+                                </Viewbox>
+                                <TextBlock Text="Limpiar" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding HomeAcepCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                <Viewbox Width="20" Height="20">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" />
+                                </Viewbox>
+                                <TextBlock Text="Home" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding RegresarCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                                <Viewbox Width="20" Height="20">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
+                                </Viewbox>
+                                <TextBlock Text="Regresar" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                </Grid>
+
+                <TextBlock Text="Los campos con * son OBLIGATORIOS" Margin="20 20 20 0"/>
+
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Fila para la barra horizontal -->
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="10"  HorizontalAlignment="Center" >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <!-- Columna para el primer texto -->
+                        </Grid.ColumnDefinitions>
+                        <StackPanel BorderBrush="#331D2C" BorderThickness="1" Orientation="Horizontal" CornerRadius="15" Width="650" Background="#A78295">
+                            <!-- Columna 1: Texto y casilla -->
+                            <StackPanel Orientation="Horizontal" Margin="15,0,10,0">
+                                <TextBlock Text="Nombre del Cajero" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBox PlaceholderText=" " Width="450" Margin="5" VerticalAlignment="Center" Background="White" BorderBrush="#143446" FontSize="15" CornerRadius="20" Padding="15,5,0,0" 
+                                         Text="{Binding BuscarDato,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                                <SymbolIcon Symbol="Find" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </Grid>
+                </Grid>
+
+
+
+
+                <Grid Margin="20" VerticalAlignment="Top">
+                    <StackPanel>
+
+                        <Grid HorizontalAlignment="Center" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="1" Margin="12" Background="Transparent" >
+                                <Border MaxHeight="300">
+                                    <controls:DataGrid x:ConnectionId='7' 
+                                     x:Name="dataGrid"
+                                     SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                                     VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                     HorizontalScrollBarVisibility="Visible"
+                                     VerticalScrollBarVisibility="Visible"
+                                     AlternatingRowBackground="Transparent"
+                                     AlternatingRowForeground="SlateGray"
+                                     AreRowDetailsFrozen="False"
+                                     AreRowGroupHeadersFrozen="True"
+                                     AutoGenerateColumns="False"
+                                     CanUserSortColumns="False"
+                                     CanUserReorderColumns="True"
+                                     CanUserResizeColumns="True"
+                                     ColumnHeaderHeight="32"
+                                     MaxColumnWidth="400"
+                                     FrozenColumnCount="0"
+                                     GridLinesVisibility="Horizontal"
+                                     HeadersVisibility="Column"
+                                     IsReadOnly="False"
+                                     RowDetailsVisibilityMode="Collapsed"
+                                     SelectionMode="Extended"
+                                     RowGroupHeaderPropertyNameAlternative="Range"
+                                     ItemsSource="{Binding Datos}">
+
+                                        <controls:DataGrid.Columns >
+                                            <controls:DataGridTemplateColumn Header="ID">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CajeroID}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Nombre">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NombreCajero}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Apellido Paterno">
+                                                <controls:DataGridTemplateColumn.CellTemplate >
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding AppPaternoCajero}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Apellido Materno">
+                                                <controls:DataGridTemplateColumn.CellTemplate >
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding AppMaternoCajero}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Usuario">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Usuario}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Contraseña">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <PasswordBox Password="{Binding Contrasena}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                        </controls:DataGrid.Columns>
+                                    </controls:DataGrid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <StackPanel>
+                        <!--Línea de división-->
+                        <TextBlock Text="Datos Generales Cajero" Margin="20 30 10 0" HorizontalAlignment="Left"/>
+                        <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch" Margin="20 0 20 0"/>
+                    </StackPanel>
+                </Grid>
+
+
+
+                <!--Área de datos generales de un nuevo cliente-->
+                <Grid>
+                    <StackPanel>
+                        <Grid >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions >
+
+                                    <!-- Contenedor de campos 1ra columna-->
+                                    <StackPanel Grid.Column="1" Margin="5">
+
+                                        <TextBox x:ConnectionId='4' x:Name="txtNomC" Header="* Nombre" Margin="0 0 0 10"  BorderBrush="#331D2C"
+                                                 Text="{Binding Dato.NombreCajero, Mode=TwoWay}" />
+
+                                        <TextBox x:ConnectionId='5' x:Name="txtAppPC" Header="* Apellido Paterno" Margin="0 0 0 10"  BorderBrush="#331D2C"
+                                                 Text="{Binding Dato.AppPaternoCajero, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='6' x:Name="txtAppMC" Header="* Apellido Materno" Margin="0 0 0 10"  BorderBrush="#331D2C"
+                                                 Text="{Binding Dato.AppMaternoCajero, Mode=TwoWay}"/>
+
+                                    </StackPanel>
+
+                                    <!-- Contenedor de campos 2da columna-->
+                                    <StackPanel Grid.Column="2" Margin="5" >
+
+                                        <TextBox x:ConnectionId='2' x:Name="txtUsuario" Header="* Usuario" Margin="0 0 0 10"  BorderBrush="#331D2C" 
+                                                 Text="{Binding Dato.Usuario, Mode=TwoWay}"/>
+                                        <PasswordBox x:ConnectionId='3' x:Name="txtContraC" Header="* Contraseña" Margin="0 0 0 10"  BorderBrush="#331D2C" 
+                                                     Password="{Binding Dato.Contrasena, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
+
+

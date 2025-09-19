@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaRecibirPago"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid CornerRadius="20" BorderBrush="#331D2C" BorderThickness="2" Margin="20" Background="#E4D8DC">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <!-- Columna izquierda (75%) -->
+                <ColumnDefinition Width="1.5*" />
+                <!-- Columna derecha (25%) -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Panel izquierdo -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Columna para el texto -->
+                        <ColumnDefinition />
+                        <!-- Columna para el campo para llenar y el icono -->
+                        <ColumnDefinition Width="Auto" />
+                        <!-- Columna para la imagen adicional -->
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <!-- Fila para la primera sección -->
+                        <RowDefinition Height="Auto" />
+                        <!-- Fila para la segunda sección -->
+                        <RowDefinition Height="Auto" />
+                        <!-- Fila para la tercera sección -->
+                        <RowDefinition Height="Auto" />
+                        <!-- Fila para el botón "Guardar" -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Primera sección -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0">
+                        <TextBlock Text="Total a pagar:" Margin="5" Foreground="Black" FontSize="20"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="0" Grid.Column="1">
+                        <TextBox PlaceholderText=" " Background="White" Width="190" BorderBrush="#331D2C" FontSize="20"/>
+                        <SymbolIcon Symbol="Globe" Foreground="Black" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    </Grid>
+
+                    <!-- Segunda sección -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0">
+                        <TextBlock Text="Pago en efectivo:" Margin="5" Foreground="Black" FontSize="20"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <TextBox PlaceholderText=" " Background="White"  Width="190" BorderBrush="#331D2C" FontSize="20"/>
+                        <SymbolIcon Symbol="Globe" Foreground="Black" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    </Grid>
+
+                    <!-- Tercera sección -->
+                    <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0">
+                        <TextBlock Text="Cambio:" Margin="5" Foreground="Black" FontSize="20"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" Grid.Column="1">
+                        <TextBox PlaceholderText=" " Background="White" Width="190" BorderBrush="#143446" FontSize="20"/>
+                        <SymbolIcon Symbol="Globe" Foreground="Black" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    </Grid>
+
+                    <!-- Botón "Guardar" -->
+                    <Button Grid.Row="3" Grid.Column="1" Content="Aceptar" Margin="50" CornerRadius="10" Background="#94B4A4" Foreground="White" FontSize="20" HorizontalAlignment="Center" Width="100" Height="50" BorderBrush="#331D2C"/>
+
+                </Grid>
+            </StackPanel>
+
+            <!-- Panel derecho -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left">
+                <!-- Contenido del panel derecho -->
+                <Image Source="/Assets/cliente.png" Margin="10" Width="230" Stretch="Uniform"/>
+                <!-- Agrega más elementos según tus necesidades -->
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
+

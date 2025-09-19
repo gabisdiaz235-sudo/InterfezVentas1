@@ -1,0 +1,631 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaCliente"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls" 
+    xmlns:viewmodels="using:InterfezVentas1.VistaModelo"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <UserControl.Resources>
+        <viewmodels:AgregarClientesViewModel x:Key="AgregarClientesViewModel"/>
+    </UserControl.Resources>
+
+    <ScrollViewer Margin="20" DataContext="{Binding Source={StaticResource AgregarClientesViewModel}}">
+        <StackPanel CornerRadius="20" BorderBrush="#331D2C" BorderThickness="1" Margin="20" Background="White">
+            <!--Menú  Guardar -->
+            <Grid Background="#A78295" Margin=" 0, 0, 0, 10" CornerRadius="20 20 0 0" Height="68">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,0">
+                    <Button Command="{Binding AddCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" />
+                            </Viewbox>
+                            <TextBlock Text="Añadir" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding EditCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" />
+                            </Viewbox>
+                            <TextBlock Text="Actualizar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding DeletCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" />
+                            </Viewbox>
+                            <TextBlock Text="Eliminar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding LimpiarCommandProduc}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE740;" />
+                            </Viewbox>
+                            <TextBlock Text="Limpiar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding HomeAcepCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" />
+                            </Viewbox>
+                            <TextBlock Text="Home" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding RegresarCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
+                            </Viewbox>
+                            <TextBlock Text="Regresar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Los campos con * son OBLIGATORIOS" Margin="30 30 10 0" HorizontalAlignment="Left"/>
+
+            <!--Área de la búsqueda-->
+            
+            <Grid Margin="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Fila para la barra horizontal -->
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="10"  HorizontalAlignment="Center" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Columna para el primer texto -->
+                    </Grid.ColumnDefinitions>
+                    <StackPanel BorderBrush="#331D2C" BorderThickness="1" Orientation="Horizontal" CornerRadius="15" Width="650" Background="#A78295">
+                        <!-- Columna 1: Texto y casilla -->
+                        <StackPanel Orientation="Horizontal" Margin="30,0,10,0">
+                            <TextBlock Text="Nombre del Cliente" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox PlaceholderText=" " Width="420" Margin="5" VerticalAlignment="Center" Background="White" BorderBrush="#143446" FontSize="15" CornerRadius="20" Padding="15,5,0,0" 
+                                     Text="{Binding BuscarDato,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                            <SymbolIcon Symbol="Find" HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+
+
+            <!--Área de la tabla-->
+            <ScrollViewer Width="980">
+                <Grid>
+                    <StackPanel>
+                        <Grid HorizontalAlignment="Center" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="1" Margin="12" >
+                                <Border MaxHeight="400">
+                                    <controls:DataGrid x:ConnectionId='34' 
+                                             x:Name="dataGridCliente"
+                                             SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+                                             VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                             HorizontalScrollBarVisibility="Visible"
+                                             VerticalScrollBarVisibility="Visible"
+                                             AlternatingRowBackground="Transparent"
+                                             AlternatingRowForeground="SlateGray"
+                                             AreRowDetailsFrozen="False"
+                                             AreRowGroupHeadersFrozen="True"
+                                             AutoGenerateColumns="False"
+                                             CanUserSortColumns="False"
+                                             CanUserReorderColumns="True"
+                                             CanUserResizeColumns="True"
+                                             ColumnHeaderHeight="32"
+                                             MaxColumnWidth="400"
+                                             FrozenColumnCount="0"
+                                             GridLinesVisibility="Horizontal"
+                                             HeadersVisibility="Column"
+                                             IsReadOnly="False"
+                                             RowDetailsVisibilityMode="Collapsed"
+                                             SelectionMode="Extended"
+                                             RowGroupHeaderPropertyNameAlternative="Range"
+                                             ItemsSource="{Binding DatoCs}">
+
+                                        <controls:DataGrid.Columns >
+                                            <controls:DataGridTemplateColumn Header="ID">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding ClienteID}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Nombre">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NombreCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Apellido Paterno">
+                                                <controls:DataGridTemplateColumn.CellTemplate >
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding AppPaternoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Apellido Materno">
+                                                <controls:DataGridTemplateColumn.CellTemplate >
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding AppMaternoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Telefono 1">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding TelefonoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Telefono 2">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Telefono2Cliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Correo">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CorreoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Calle">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CalleCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Numero Exterior">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NumeroExCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Numero Interior">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NumeroInCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Colonia">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding ColoniaCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Codigo Postal">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CPCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Pais">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding PaisCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Estado">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding EstadoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Municipio">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding MunicipioCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Sexo">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding SexoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Tipo de Cliente">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding TipoCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="RFC">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RFCFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Alias">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding AliasFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Numero Exterior">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NumExFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Codigo Postal">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CPFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Municipio">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding MunicipioFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Localidad">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding LocalidadFCliiente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Numero de Cuenta">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NumCuentaFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Regimen Fiscal">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RegimenFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Calle">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CalleFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Numero Interior">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding NumInFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Estado">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding EstadoFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Colonia">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding ColoniaFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Referencia">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding ReferenciaFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="Pais">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding PaisFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+                                            <controls:DataGridTemplateColumn Header="CDFI">
+                                                <controls:DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding CDFIFCliente}" />
+                                                    </DataTemplate>
+                                                </controls:DataGridTemplateColumn.CellTemplate>
+                                            </controls:DataGridTemplateColumn>
+
+
+                                        </controls:DataGrid.Columns>
+                                    </controls:DataGrid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+
+
+            <!--Área de campos necesarios de búsqueda-->
+            <Grid Margin="20" >
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                    <!--Línea de división-->
+                    <TextBlock Text="Datos Generales Clientes" Margin="0 30 10 0" HorizontalAlignment="Left"/>
+                    <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Grid>
+
+            <!--Área de datos generales de un nuevo cliente-->
+            <Grid >
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Contenedor de campos 1ra columna-->
+                                <StackPanel Grid.Column="1" Margin="5">
+
+                                    <TextBox x:ConnectionId='26' x:Name="txtNomC"  Header="* Nombre:" Margin="0 0 0 10"  BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NombreCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='27' x:Name="txtAppCPater" Header="Apellido Paterno:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.AppPaternoCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='28' x:Name="txtAppCMaterno" Header="Apellido Materno:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.AppMaternoCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='29' x:Name="txtTelC" Header="* Teléfono 1:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.TelefonoCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='30' x:Name="txtTelC2" Header="Teléfono 2:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.Telefono2Cliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='31' x:Name="txtCorreoC" Header="* Correo:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.CorreoCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='32' x:Name="txtDirCalle" Header="Calle:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.CalleCliente, Mode=TwoWay}"/>
+                                    <TextBox x:ConnectionId='33' x:Name="txtDirNum" Header="Numero Exterior:" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NumeroExCliente, Mode=TwoWay}"/>
+
+                                </StackPanel>
+
+                                <!-- Contenedor de campos 2da columna-->
+                                <StackPanel Grid.Column="2" Margin="5" >
+
+                                    <TextBox x:ConnectionId='18' x:Name="txtDirNumIn" Header="Numero Interior:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NumeroInCliente, Mode=TwoWay}"/>
+
+                                    <TextBox x:ConnectionId='19' x:Name="txtDirColonia" Header="Colonia:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.ColoniaCliente, Mode=TwoWay}"/>
+
+                                    <TextBox x:ConnectionId='20' x:Name="txtCP" Header="Codigo Postal:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.CPCliente, Mode=TwoWay}"/>
+
+                                    <ComboBox x:ConnectionId='21' x:Name="cmbPaisU" Header="País:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.PaisCliente, Mode=TwoWay}">
+                                        <ComboBoxItem Content="Mexico" />
+                                    </ComboBox>
+
+                                    <!-- Combo box (Estado) -->
+                                    <ComboBox x:ConnectionId='22' x:Name="cmbEstadoU" Header="Estado:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" BorderBrush="#331D2C" BorderThickness="1" HorizontalAlignment="Stretch" 
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.EstadoCliente, Mode=TwoWay}">
+                                        <ComboBoxItem Content="D.F." />
+                                        <ComboBoxItem Content="Puebla" />
+                                        <ComboBoxItem Content="Kimlandia" />
+                                    </ComboBox>
+
+                                    <!-- Combo box (Ciudad) -->
+                                    <ComboBox x:ConnectionId='23' x:Name="cmbMunicipioU" Header="Municipio:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.MunicipioCliente, Mode=TwoWay}">
+                                        <ComboBoxItem Content="Atlixco" />
+                                        <ComboBoxItem Content="Matamoros" />
+                                        <ComboBoxItem Content="Cholula" />
+                                    </ComboBox>
+
+                                    <!-- Combo box (Sexo) -->
+                                    <ComboBox x:ConnectionId='24' x:Name="cmbSexC" Header="Sexo:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.SexoCliente, Mode=TwoWay}">
+                                        <ComboBoxItem Content="Masculino" />
+                                        <ComboBoxItem Content="Femenino" />
+                                        <ComboBoxItem Content="No binario" />
+                                    </ComboBox>
+
+                                    <!-- Combo box (Tipo Cliente) -->
+                                    <ComboBox x:ConnectionId='25' x:Name="cmbTipoC" Header="Tipo de Cliente:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.TipoCliente, Mode=TwoWay}">
+                                        <ComboBoxItem Content="Cliente VIP"/>
+                                        <ComboBoxItem Content="Revendedor" />
+                                        <ComboBoxItem Content="Normal" />
+                                        <ComboBoxItem Content="Distribuidor"/>
+                                    </ComboBox>
+
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+
+            <Grid Margin="20" >
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                    <!--Línea de división-->
+                    <TextBlock Text="Datos Fiscales" Margin="0 0 0 0" HorizontalAlignment="Center"/>
+                    <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Grid>
+            <!--Área de datos fiscales de un nuevo cliente-->
+            <Grid Margin="0,0,0,50">
+                <Expander Header="Datos Fiscales" IsExpanded="False" ExpandDirection="Down" VerticalAlignment="Bottom" BorderBrush="Transparent"
+                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent">
+                    <StackPanel>
+                        <Grid >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+
+
+                                    <StackPanel Grid.Column="1" Margin="5" >
+                                        <TextBox x:ConnectionId='10' x:Name="txtRFCCli" Header="RFC:" Margin="0 0 0 10" BorderBrush="#331D2C" 
+                                             Text="{Binding DatoC.RFCFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='11' x:Name="txtAliasCli" Header="Alias:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.AliasFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='12' x:Name="txtDirNumFis" Header="Numero Exterior:" Margin="0, 0 , 0 , 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NumExFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='13' x:Name="txtCPCli" Header="Codigo Postal:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.CPFCliente, Mode=TwoWay}"/>
+
+                                        <!-- Combo box (Ciudad) -->
+                                        <ComboBox x:ConnectionId='14' x:Name="cmbMunicipioFis" Header="Municipio:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.MunicipioFCliente, Mode=TwoWay}">
+                                            <ComboBoxItem Content="Atlixco" />
+                                            <ComboBoxItem Content="Matamoros" />
+                                            <ComboBoxItem Content="Cholula" />
+                                        </ComboBox>
+
+                                        <TextBox x:ConnectionId='15' x:Name="txtLocaliCli" Header="Localidad:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.LocalidadFCliiente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='16' x:Name="txtNumCuentaCli" Header="Numero de Cuenta:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NumCuentaFCliente, Mode=TwoWay}"/>
+
+                                        <ComboBox x:ConnectionId='17' x:Name="cmbRegFiscalFis" Header="Regimen Fistal:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.RegimenFCliente, Mode=TwoWay}">
+                                            <ComboBoxItem Content="Regimen Fiscal" />
+                                        </ComboBox>
+
+                                    </StackPanel >
+                                    <StackPanel Grid.Column="2" Margin="5" >
+                                        <TextBox x:ConnectionId='2' x:Name="txtRazonSCli" Header="Razón Social:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.RazonSFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='3' x:Name="txtDirCallaFis" Header="Calle" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.CalleFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='4' x:Name="txtDirNumInFis" Header="Numero Interior:" Margin="0, 0 , 0 , 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.NumInFCliente, Mode=TwoWay}"/>
+
+                                        <!-- Combo box (Estado) -->
+                                        <ComboBox x:ConnectionId='5' x:Name="cmbEstadoFis" Header="Estado:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.EstadoFCliente, Mode=TwoWay}">
+                                            <ComboBoxItem Content="D.F." />
+                                            <ComboBoxItem Content="Puebla" />
+                                            <ComboBoxItem Content="Kimlandia" />
+                                        </ComboBox>
+                                        <TextBox x:ConnectionId='6' x:Name="txtDirColFis" Header="Colonia:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.ColoniaFCliente, Mode=TwoWay}"/>
+                                        <TextBox x:ConnectionId='7' x:Name="txtRefeFis" Header="Referencias:" Margin="0 0 0 10" BorderBrush="#331D2C"
+                                             Text="{Binding DatoC.ReferenciaFCliente, Mode=TwoWay}"/>
+                                        <!-- Combo box (Pais) -->
+                                        <ComboBox x:ConnectionId='8' x:Name="cmbPaisFis" Header="País:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.PaisFCliente, Mode=TwoWay}">
+                                            <ComboBoxItem Content="Mexico" />
+                                        </ComboBox>
+
+
+                                        <ComboBox x:ConnectionId='9' x:Name="cmbCFDIFis" Header="CDFI:" PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValuePath="Content" SelectedValue="{Binding DatoC.CDFIFCliente, Mode=TwoWay}">
+                                            <ComboBoxItem Content="CDFI1" />
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </StackPanel>
+                </Expander>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

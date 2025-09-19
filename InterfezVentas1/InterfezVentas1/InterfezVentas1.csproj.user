@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <None Update="App.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <Page Update="Vista\VistaDescuentos.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Ventanas\WindowAdminGerente.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaTablaDetalleCorteCaja.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaActualizarGerente.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaAdministrarContraseñas.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaActualizarAdmin.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaAgregarCajero.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaCorteCaja.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaBuscarProductoNom.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaGestionCajero.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaRecibirPago.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaVentas2.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaAcumuladoVentas.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\AgregarProductoVenta.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <None Update="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </None>
+    <Page Update="Vista\VistaInformes.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaTickets.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaMenuServidor.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaPanelControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaProductos.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaInicio.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaProveedor.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Vista\VistaCliente.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

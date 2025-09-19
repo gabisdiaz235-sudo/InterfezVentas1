@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="InterfezVentas1.Vista.VistaProductos"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:InterfezVentas1.Vista"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:viewmodels="using:InterfezVentas1.VistaModelo"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <UserControl.Resources>
+        <viewmodels:GestionarProductosViewModel x:Key="productos"/>
+        <viewmodels:GestionarProveedorViewModel x:Key="prove"/>
+    </UserControl.Resources>
+
+    <ScrollViewer Margin="20" DataContext="{Binding Source={StaticResource productos}}">
+        <StackPanel CornerRadius="20" BorderBrush="#331D2C" BorderThickness="1" Margin="20" Background="White">
+            <!--Menú de botones Buscar, Guardar y Búsqueda avanzada-->
+            <Grid Background="#A78295" Margin=" 0, 0, 0, 10" CornerRadius="20 20 0 0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,0">
+                    <Button Command="{Binding AddCommandProducto}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" />
+                            </Viewbox>
+                            <TextBlock Text="Añadir" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding UpdateCommandProduc}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" />
+                            </Viewbox>
+                            <TextBlock Text="Actualizar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding DeleteCommandProduc}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" />
+                            </Viewbox>
+                            <TextBlock Text="Eliminar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding LimpiarCommandProduc}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE740;" />
+                            </Viewbox>
+                            <TextBlock Text="Limpiar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding HomeAcepCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" />
+                            </Viewbox>
+                            <TextBlock Text="Home" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Command="{Binding RegresarCommand}" Margin="5" Background="Transparent" BorderBrush="Transparent">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Viewbox Width="20" Height="20">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72B;" />
+                            </Viewbox>
+                            <TextBlock Text="Regresar" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    
+                </StackPanel>
+
+            </Grid>
+            
+            
+            <TextBlock Text="Los campos con * son OBLIGATORIOS" Margin="20 20 20 0"/>
+            <!--Área de campos necesarios de búsqueda-->
+            <Grid Margin="20" Width="950">
+                <StackPanel>
+                    <controls:DataGrid 
+                        x:Name="dataGridProduc"  Height="250"
+                        SelectedItem="{Binding SelectedRowProduct, Mode=TwoWay}"
+                        ItemsSource="{Binding Productos}"                            
+                        VerticalAlignment="Stretch" HorizontalAlignment="Center"
+                        HorizontalScrollBarVisibility="Visible"
+                        VerticalScrollBarVisibility="Visible"
+                        AlternatingRowBackground="Transparent"
+                        AlternatingRowForeground="SlateGray"
+                        AreRowDetailsFrozen="False"
+                        AreRowGroupHeadersFrozen="True"
+                        AutoGenerateColumns="False"
+                        CanUserSortColumns="False"
+                        CanUserReorderColumns="True"
+                        CanUserResizeColumns="True"
+                        ColumnHeaderHeight="32"
+                        MaxColumnWidth="400"
+                        FrozenColumnCount="0"
+                        GridLinesVisibility="Horizontal"
+                        HeadersVisibility="Column"
+                        IsReadOnly="False"
+                        RowDetailsVisibilityMode="Collapsed"
+                        SelectionMode="Extended"
+                        RowGroupHeaderPropertyNameAlternative="Range"
+                        Margin="0 20 0 0">
+
+                        <controls:DataGrid.Columns>
+                            <controls:DataGridTemplateColumn Header="ID">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ProductoID}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Código de Barras">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding CodigoDeBarras}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Nombre">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding NombreProducto}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Descripción">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DescripcionProducto}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Costo Unit.">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Costo}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Precio a la Venta">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Precio}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Stock">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding CantidadStock}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="#Mínimo">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding MinimoProducto}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="#Máximo">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding MaximoProducto}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+
+                            <controls:DataGridTemplateColumn Header="Descuento Apartir de Piezas">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PiezaDescuento}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Porcentaje de Descuento">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DescuentoProduc}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Impuesto">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Impuesto}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Nombre Proveedor">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Proveedor.NombreProv}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Apellido Paterno">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Proveedor.AppPaternoProv}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                            <controls:DataGridTemplateColumn Header="Apellido Materno">
+                                <controls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Proveedor.AppMaternoProv}" />
+                                    </DataTemplate>
+                                </controls:DataGridTemplateColumn.CellTemplate>
+                            </controls:DataGridTemplateColumn>
+
+                        </controls:DataGrid.Columns>
+                    </controls:DataGrid>
+
+                </StackPanel>
+
+            </Grid>
+
+
+            <!--Área de campos para guardar un nuevo producto-->
+            <Grid>
+                <StackPanel>
+                    <!--Línea de división-->
+                    <TextBlock Text="Datos Generales Producto" Margin="20 30 10 0" HorizontalAlignment="Left"/>
+                    <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch" Margin="20 0 20 0"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <!-- Contenedor de campos 1ra columna-->
+                                <StackPanel Grid.Column="1" Margin="10">
+                                    <TextBox x:Name="txtIdProduc" BorderBrush="#143446" Header="ID" Margin="0 0 0 10" IsReadOnly="True"
+                                             Text="{Binding Producto.ProductoID, Mode=TwoWay}"/>
+                                    <TextBox x:Name="txtCodBProduc" BorderBrush="#143446" Header="* Código de Barras:" Margin="0 0 0 10" 
+                                             Text="{Binding Producto.CodigoDeBarras, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtNomProduc" BorderBrush="#143446" Header="* Nombre:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.NombreProducto, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtDescProduc" BorderBrush="#143446" Header="* Descripción:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.DescripcionProducto, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtCostoUProduc" BorderBrush="#143446" Header="* Costo Unitario:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.Costo, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtPrecioProduc" BorderBrush="#143446" Header="* Precio a la Venta:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.Precio, Mode=TwoWay}"/>
+                                    <TextBox x:Name="txtStockProduc" BorderBrush="#143446" Header="* Cantidad en Stock:" Margin="0 0 0 10" 
+                                             Text="{Binding Producto.CantidadStock, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtMinProduc" BorderBrush="#143446" Header="* Mínimo en Stock:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.MinimoProducto, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtMaxProduc" BorderBrush="#143446" Header="* Máximo en Stock:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.MaximoProducto, Mode=TwoWay}"/>
+
+                                    <ComboBox x:Name="cmbCategoriasProduc" Header="* Categoría: " PlaceholderText="Seleccione " SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValue="{Binding Producto.Categoria, Mode=TwoWay}" SelectedValuePath="Content">
+                                        <ComboBoxItem Content="Snacks y Golosinas"/>
+                                        <ComboBoxItem Content="Producto de Limpieza"/>
+                                        <ComboBoxItem Content="Abarrotes"/>
+                                        <ComboBoxItem Content="Alimentos Secos"/>
+                                        <ComboBoxItem Content="Conservas y Enlatados"/>
+                                        <ComboBoxItem Content="Productos lácteos"/>
+                                        <ComboBoxItem Content="Panadería"/>
+                                        <ComboBoxItem Content="Bebidas"/>
+                                        <ComboBoxItem Content="Embutidos"/>
+                                        <ComboBoxItem Content="Cereales y Avena"/>
+                                        <ComboBoxItem Content="Condimentos y Salsas"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Contenedor de campos 2da columna-->
+                                <StackPanel Grid.Column="2" Margin="10" >
+                                    <ComboBox x:Name="cmbProveProduc" Header="Proveedor:" PlaceholderText="Seleccione " HorizontalAlignment="Stretch" SelectedIndex="-1" Margin="0 0 0 10" 
+                                              BorderBrush="#143446" Foreground="Black"
+                                              SelectedValuePath="ProveedorID"
+                                              SelectedValue="{Binding Producto.ProveedorID, Mode=TwoWay}"                                              
+                                              ItemsSource="{Binding Source={StaticResource prove}, Path=Ps}">
+
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock>
+                                                    <Run Text="{Binding NombreProv}" />
+                                                    <Run Text=" " />
+                                                    <Run Text="{Binding AppPaternoProv}" />
+                                                    <Run Text=" " />
+                                                    <Run Text="{Binding AppMaternoProv}" />
+                                                    <Run Text=" " />
+
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <TextBox  x:Name="txtImpuestoProduc" BorderBrush="#143446" Header="Impuesto:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.Impuesto, Mode=TwoWay}"/>
+
+                                    <TextBox  x:Name="txtMarcaProduc" BorderBrush="#143446" Header="Marca:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.Marca, Mode=TwoWay}"/>
+                                    <TextBox  x:Name="txtUbicaProduc" Header="Lugar en donde se encuentra almacenado el producto ya sea pasillo, estantería o mostrador." 
+                                              BorderBrush="#143446" PlaceholderText="Ubicación en anaquel:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.Ubicacion, Mode=TwoWay}"/>
+                                    <!-- Combo box (Fatura) -->
+                                    <ComboBox x:Name="cmbFaturaProduc" PlaceholderText="Seleccione " Header="¿Se Facturo?" SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValue="{Binding Producto.Factura, Mode=TwoWay}" SelectedValuePath="Content">
+                                        <ComboBoxItem Content="Si" />
+                                        <ComboBoxItem Content="No" />
+                                    </ComboBox>
+                                    <!-- Combo box (ActivoSiNo) -->
+                                    <ComboBox x:Name="cmbActivoProduc" PlaceholderText="Seleccione " Header="¿Producto actualmente en venta?" SelectedIndex="-1" Margin="0 0 0 10" HorizontalAlignment="Stretch" BorderBrush="#331D2C" BorderThickness="1"
+                                              SelectedValue="{Binding Producto.ActivoSiNo, Mode=TwoWay}" SelectedValuePath="Content">
+                                        <ComboBoxItem Content="Si" />
+                                        <ComboBoxItem Content="No" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+            <!--Línea de división-->
+            <TextBlock Text="Descuentos" Margin="20 30 10 0" HorizontalAlignment="Center"/>
+            <Border Height="2" Background="#94B4A4" HorizontalAlignment="Stretch" Margin="20 0 20 0"/>
+            <!--Área de campos para guardar un nuevo producto-->
+            <Grid>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Grid.Row="1" Margin="20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <!-- Contenedor de campos 1ra columna-->
+                                <StackPanel Grid.Column="1" Margin="10">
+                                    <TextBox x:Name="txtPiezaDescuento" BorderBrush="#143446" Header="Descuento Apartir de Piezas:" Margin="0 0 0 10"  
+                                             Text="{Binding Producto.PiezaDescuento, Mode=TwoWay}"/>
+                                </StackPanel>
+
+                                <!-- Contenedor de campos 2da columna-->
+                                <StackPanel Grid.Column="2" Margin="10" >
+                                    <TextBox  x:Name="txtDescuentoProduc" BorderBrush="#143446" Header="Porcentaje de Descuento:" Margin="0 0 0 10" 
+                                              Text="{Binding Producto.DescuentoProduc, Mode=TwoWay}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+    
